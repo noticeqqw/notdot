@@ -1,0 +1,13 @@
+/build/
+/Docs/Notes/
+/.signing-identity
+.DS_Store
+*.xcuserstate
+xcuserdata/
+*.p12
+*.pfx
+*.key
+*.pem
+.env
+.env.*
+__pycache__/

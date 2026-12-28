@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>ru</string>
+    <key>CFBundleDisplayName</key>
+    <string>notdot</string>
+    <key>CFBundleExecutable</key>
+    <string>notdot</string>
+    <key>CFBundleIconFile</key>
+    <string>AppIcon.icns</string>
+    <key>CFBundleIdentifier</key>
+    <string>local.mouse-scroll.MouseScroll</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleName</key>
+    <string>notdot</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>2.2</string>
+    <key>CFBundleVersion</key>
+    <string>4</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>13.0</string>
+    <key>NSDesktopFolderUsageDescription</key>
+    <string>Для создания файлов и открытия Терминала на рабочем столе по вашей команде в Finder.</string>
+    <key>NSDocumentsFolderUsageDescription</key>
+    <string>Для создания файлов и открытия Терминала в Документах по вашей команде в Finder.</string>
+    <key>NSDownloadsFolderUsageDescription</key>
+    <string>Для создания файлов и открытия Терминала в Загрузках по вашей команде в Finder.</string>
+    <key>NSNetworkVolumesUsageDescription</key>
+    <string>Для создания файлов и открытия Терминала на сетевых дисках по вашей команде в Finder.</string>
+    <key>NSRemovableVolumesUsageDescription</key>
+    <string>Для создания файлов и открытия Терминала на съёмных дисках по вашей команде в Finder.</string>
+    <key>LSUIElement</key>
+    <true/>
+    <key>NSHighResolutionCapable</key>
+    <true/>
+</dict>
+</plist>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="252" height="46" viewBox="0 0 252 46" role="img" aria-label="Скачать для macOS">
+  <rect x=".5" y=".5" width="251" height="45" rx="12" fill="#1764d7" stroke="#4387ed"/>
+  <path d="M27 13v13m-5-5 5 5 5-5m-13 6v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" stroke="white" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="48" y="29" fill="white" font-family="-apple-system, system-ui, sans-serif" font-size="16" font-weight="600">Скачать для macOS</text>
+  <path d="M208 13v20" stroke="#ffffff" stroke-opacity=".35"/>
+  <text x="230" y="27" fill="white" font-family="system-ui, sans-serif" font-size="11" font-weight="600" text-anchor="middle">DMG</text>
+</svg>
