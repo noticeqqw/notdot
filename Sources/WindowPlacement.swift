@@ -3,7 +3,7 @@ import ApplicationServices
 import Carbon.HIToolbox
 
 enum WindowPlacement: String, CaseIterable {
-    case left, right, top, bottom, topLeft, topRight, bottomLeft, bottomRight
+    case left, right, top, bottom, topLeft, topRight, bottomLeft, bottomRight, center
 
     static let modifiers = controlKey | optionKey
 
@@ -19,6 +19,7 @@ enum WindowPlacement: String, CaseIterable {
         case .topRight:    return (kVK_ANSI_I, "Справа вверху")
         case .bottomLeft:  return (kVK_ANSI_J, "Слева внизу")
         case .bottomRight: return (kVK_ANSI_K, "Справа внизу")
+        case .center:      return (kVK_Space, "По центру")
         }
     }
 
@@ -47,6 +48,13 @@ enum WindowPlacement: String, CaseIterable {
     // Split odd lengths without a gap. If an app enforces its own size, keep
     // the requested outer edges aligned and the title bar on screen.
     func target(in area: CGRect, actualSize: CGSize? = nil) -> CGRect {
+        if self == .center {
+            let size = actualSize ?? area.insetBy(dx: (area.width * 0.1).rounded(),
+                                                  dy: (area.height * 0.1).rounded()).size
+            return CGRect(x: area.minX + max(0, floor((area.width - size.width) / 2)),
+                          y: area.minY + max(0, floor((area.height - size.height) / 2)),
+                          width: size.width, height: size.height)
+        }
         let right = self == .right || self == .topRight || self == .bottomRight
         let bottom = self == .bottom || self == .bottomLeft || self == .bottomRight
         var size = area.size

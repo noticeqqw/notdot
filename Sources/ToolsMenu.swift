@@ -177,7 +177,7 @@ private struct ManagerSection: View {
         let warning = settings.managerNeedsAccess ? "Требуется универсальный доступ" :
             (shortcuts.unavailable.isDisjoint(with: ShortcutCommand.windows) ? nil : "Есть недоступные сочетания")
         ToolSection(symbol: "rectangle.split.2x2", title: "Менеджер окон", warning: warning,
-                    hint: "Разместить активное окно на половине или четверти экрана") {
+                    hint: "Разместить окно по центру, на половине или четверти экрана") {
             Toggle(isOn: Binding(get: { settings.managerEnabled }, set: settings.setManager)) {
                 Text("Включить менеджер").frame(maxWidth: .infinity, alignment: .leading)
             }
@@ -187,7 +187,7 @@ private struct ManagerSection: View {
                     .buttonStyle(.link).font(.caption)
             }
             ForEach(WindowPlacement.allCases, id: \.self) { placement in
-                if placement == .left || placement == .topLeft { Divider() }
+                if placement == .left || placement == .topLeft || placement == .center { Divider() }
                 ShortcutRow(title: placement.key.label, shortcuts: shortcuts, command: .window(placement))
             }
         }

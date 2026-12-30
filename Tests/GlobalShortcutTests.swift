@@ -30,7 +30,8 @@ struct GlobalShortcutTests {
         precondition(defaults.array(forKey: "screenshotKeys") as? [Int] == [combo.code, combo.modifiers])
         let restored = ShortcutStore(defaults: defaults) { _ in preconditionFailure() }
         precondition(restored.combo(for: .screenshot) == combo)
-        precondition(ShortcutCommand.all.count == 10)
+        precondition(ShortcutCommand.all.count == 11)
+        precondition(restored.combo(for: .window(.center)).label == "⌃⌥Пробел")
         for command in ShortcutCommand.all {
             precondition(restored.assign(command.original, to: command))
             precondition(restored.combo(for: command) == command.original)

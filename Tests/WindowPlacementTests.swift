@@ -30,12 +30,13 @@ struct WindowPlacementTests {
             kVK_ANSI_U: CGRect(x: 12, y: 25, width: 500, height: 400),
             kVK_ANSI_I: CGRect(x: 512, y: 25, width: 501, height: 400),
             kVK_ANSI_J: CGRect(x: 12, y: 425, width: 500, height: 401),
-            kVK_ANSI_K: CGRect(x: 512, y: 425, width: 501, height: 401)
+            kVK_ANSI_K: CGRect(x: 512, y: 425, width: 501, height: 401),
+            kVK_Space: CGRect(x: 112, y: 105, width: 801, height: 641)
         ]
         precondition(WindowPlacement.modifiers == (controlKey | optionKey))
         precondition(Set(WindowPlacement.allCases.map { $0.key.code }) == Set(expected.keys))
-        precondition(Set(WindowPlacement.allCases.map(\.defaultsKey)).count == 8)
-        precondition(Set(WindowPlacement.allCases.map { $0.key.label }).count == 8)
+        precondition(Set(WindowPlacement.allCases.map(\.defaultsKey)).count == expected.count)
+        precondition(Set(WindowPlacement.allCases.map { $0.key.label }).count == expected.count)
         for placement in WindowPlacement.allCases {
             precondition(placement.target(in: area) == expected[placement.key.code])
         }
@@ -102,6 +103,9 @@ extension WindowPlacementTests {
         WindowPlacement.topRight.place(fixed, on: displays) { true }
         precondition(fixed.bounds == CGRect(x: 900, y: 0, width: 300, height: 300))
         precondition(fixed.writes == ["move"])
+
+        WindowPlacement.center.place(fixed, on: displays) { true }
+        precondition(fixed.bounds == CGRect(x: 450, y: 250, width: 300, height: 300))
 
         let blocked = TestWindow()
         blocked.canMove = false
